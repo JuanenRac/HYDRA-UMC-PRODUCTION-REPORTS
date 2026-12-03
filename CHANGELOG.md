@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The coverage floor of the tests follows the measured value:** it goes from 85 to 92 percent, so a drop in the coverage of the tests is caught by the CI.
+
 - **An exported OEE says how it was calculated:** the CSV and HTML of the OEE (also the scheduled ones) add `method` (`events` or `aggregate`), `plannedTimeS` and `idealCycleTimeS`; `exportVersion` is 3. A reader that counts columns by position must look at it.
 
 ## [0.2.3] - Named time zones, cut dispatcher answers and secret files with a byte order mark
