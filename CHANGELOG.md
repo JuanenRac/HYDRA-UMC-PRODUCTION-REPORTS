@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.2.4] - OEE exports say how they were calculated and a higher coverage floor
 
 - **The coverage floor of the tests follows the measured value:** it goes from 85 to 92 percent, so a drop in the coverage of the tests is caught by the CI.
 
