@@ -19,10 +19,10 @@ numbers cannot be taken at face value.
 """
 from __future__ import annotations
 
-import math
 from dataclasses import asdict, dataclass
 
 from .oee import OEEError, OEEReport
+from hydra_umc_production_reports.finite import is_finite
 
 
 @dataclass(frozen=True)
@@ -58,9 +58,9 @@ class LossBreakdown:
 
 def compute_loss_breakdown(report: OEEReport, *, planned_time_s: float, ideal_cycle_time_s: float) -> LossBreakdown:
     """The breakdown of [report] against the planned time and the ideal cycle time it was computed with."""
-    if not math.isfinite(planned_time_s) or planned_time_s <= 0:
+    if not is_finite(planned_time_s) or planned_time_s <= 0:
         raise OEEError("planned_time_s must be a finite, positive number")
-    if not math.isfinite(ideal_cycle_time_s) or ideal_cycle_time_s <= 0:
+    if not is_finite(ideal_cycle_time_s) or ideal_cycle_time_s <= 0:
         raise OEEError("ideal_cycle_time_s must be a finite, positive number")
     operating = min(report.operating_time_s, planned_time_s)
     ideal_total = ideal_cycle_time_s * report.total_count

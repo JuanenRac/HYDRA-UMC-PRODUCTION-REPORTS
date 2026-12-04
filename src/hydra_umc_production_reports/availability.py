@@ -14,10 +14,10 @@ interval is real, honest evidence the source was down, not just quiet.
 from __future__ import annotations
 
 import hashlib
-import math
 from dataclasses import dataclass
 
 from .provenance import Provenance
+from hydra_umc_production_reports.finite import is_finite
 
 # Bumped only if the availability formula itself changes - see
 # oee.FORMULA_VERSION for the same reasoning (see the diagnosis notes).
@@ -87,9 +87,9 @@ def compute_availability(
     """
     if window_end_ms <= window_start_ms:
         raise AvailabilityError("window_end_ms must be after window_start_ms")
-    if not math.isfinite(expected_interval_ms) or expected_interval_ms <= 0:
+    if not is_finite(expected_interval_ms) or expected_interval_ms <= 0:
         raise AvailabilityError("expected_interval_ms must be a finite, positive number")
-    if not math.isfinite(gap_factor) or gap_factor < 1:
+    if not is_finite(gap_factor) or gap_factor < 1:
         raise AvailabilityError("gap_factor must be a finite number of at least 1")
 
     threshold_ms = expected_interval_ms * gap_factor
@@ -142,9 +142,9 @@ def compute_availability_from_buckets(
     shorter than the real gap by up to two buckets and never longer."""
     if window_end_ms <= window_start_ms:
         raise AvailabilityError("window_end_ms must be after window_start_ms")
-    if not math.isfinite(expected_interval_ms) or expected_interval_ms <= 0:
+    if not is_finite(expected_interval_ms) or expected_interval_ms <= 0:
         raise AvailabilityError("expected_interval_ms must be a finite, positive number")
-    if not math.isfinite(gap_factor) or gap_factor < 1:
+    if not is_finite(gap_factor) or gap_factor < 1:
         raise AvailabilityError("gap_factor must be a finite number of at least 1")
     if bucket_ms <= 0:
         raise AvailabilityError("bucket_ms must be positive")

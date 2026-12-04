@@ -27,6 +27,7 @@ from .datalake_client import DatalakeClient, DatalakeError, Point
 from . import __version__
 from .oee import OEEError, OEEReport, ProductionEvent, compute_oee, compute_oee_from_totals
 from .provenance import Provenance
+from hydra_umc_production_reports.finite import is_finite
 
 # This project's own v0 convention for a "production event" telemetry
 # sample stored in HYDRA-UMC-DATALAKE: one Sample per completed cycle,
@@ -328,7 +329,7 @@ def _availability_from_buckets(
 
     A bucket is as wide as the expected interval, but not so narrow that the window needs more buckets than the data lake answers;
     when even that is wider than the gap threshold the gaps cannot be seen and the report is refused."""
-    if not math.isfinite(expected_interval_ms) or expected_interval_ms <= 0:
+    if not is_finite(expected_interval_ms) or expected_interval_ms <= 0:
         raise ReportError("expected_interval_ms must be a finite, positive number")
     window = end_ms - start_ms
     bucket_ms = max(1, int(expected_interval_ms), -(-window // MAX_AGGREGATE_BUCKETS))
