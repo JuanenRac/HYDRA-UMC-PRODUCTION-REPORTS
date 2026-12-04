@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 - **A number too large for a float is refused instead of failing with an overflow:** every check of a finite number now goes through one helper, and a test keeps `math.isfinite` from being called anywhere else in the package.
 
+## [0.2.4] - OEE exports say how they were calculated and a higher coverage floor
+
 - **The coverage floor of the tests follows the measured value:** it goes from 85 to 92 percent, so a drop in the coverage of the tests is caught by the CI.
 
 - **An exported OEE says how it was calculated:** the CSV and HTML of the OEE (also the scheduled ones) add `method` (`events` or `aggregate`), `plannedTimeS` and `idealCycleTimeS`; `exportVersion` is 3. A reader that counts columns by position must look at it.
