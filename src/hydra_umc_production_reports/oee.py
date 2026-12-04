@@ -12,10 +12,10 @@ it from real HYDRA-UMC-DATALAKE history.
 from __future__ import annotations
 
 import hashlib
-import math
 from dataclasses import dataclass
 
 from .provenance import Provenance
+from hydra_umc_production_reports.finite import is_finite
 
 # Bumped only if the OEE formula itself changes - a report's own
 # `formula_version` field lets a caller tell "this CSV/PDF came from the
@@ -113,9 +113,9 @@ def compute_oee(
         raise OEEError("cannot compute OEE from zero production events")
     # `<= 0` lets NaN through (every comparison with NaN is false) and
     # accepts infinity, which would turn the report into NaN or 0%.
-    if not math.isfinite(planned_time_s) or planned_time_s <= 0:
+    if not is_finite(planned_time_s) or planned_time_s <= 0:
         raise OEEError("planned_time_s must be a finite, positive number")
-    if not math.isfinite(ideal_cycle_time_s) or ideal_cycle_time_s <= 0:
+    if not is_finite(ideal_cycle_time_s) or ideal_cycle_time_s <= 0:
         raise OEEError("ideal_cycle_time_s must be a finite, positive number")
     # `sum(e.cycle_time_s for e in events)` below accepted any
     # float, including negative or non-finite (NaN/inf) values, with no
@@ -129,7 +129,7 @@ def compute_oee(
     # unrepresentable input.
     for event in events:
         cycle_time = event.cycle_time_s
-        if isinstance(cycle_time, bool) or not isinstance(cycle_time, (int, float)) or not math.isfinite(cycle_time) or cycle_time < 0:
+        if isinstance(cycle_time, bool) or not isinstance(cycle_time, (int, float)) or not is_finite(cycle_time) or cycle_time < 0:
             raise OEEError(f"cycle_time_s must be a finite, non-negative number, got {cycle_time!r}")
 
     total_count = len(events)
@@ -171,11 +171,11 @@ def compute_oee_from_totals(
         raise OEEError("cannot compute OEE from zero production events")
     if isinstance(good_count, bool) or not isinstance(good_count, int) or not 0 <= good_count <= total_count:
         raise OEEError("good_count must be between 0 and the total count")
-    if not math.isfinite(planned_time_s) or planned_time_s <= 0:
+    if not is_finite(planned_time_s) or planned_time_s <= 0:
         raise OEEError("planned_time_s must be a finite, positive number")
-    if not math.isfinite(ideal_cycle_time_s) or ideal_cycle_time_s <= 0:
+    if not is_finite(ideal_cycle_time_s) or ideal_cycle_time_s <= 0:
         raise OEEError("ideal_cycle_time_s must be a finite, positive number")
-    if not math.isfinite(operating_time_s) or operating_time_s < 0:
+    if not is_finite(operating_time_s) or operating_time_s < 0:
         raise OEEError(f"operating_time_s must be a finite, non-negative number, got {operating_time_s!r}")
     availability = min(operating_time_s / planned_time_s, 1.0)
     performance = min((ideal_cycle_time_s * total_count) / operating_time_s, 1.0) if operating_time_s > 0 else 0.0

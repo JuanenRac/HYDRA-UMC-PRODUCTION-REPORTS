@@ -35,6 +35,7 @@ from .oee import OEEError
 from .cells import CellMapError, dispatcher_jobs, group_by_cell, parse_cell_map, queue_wait_by_cell, robot_cells
 from .reports import DEFAULT_STATE_LOOKBACK_MS, ReportError, availability_from_datalake, availability_from_states_datalake, fleet_oee_from_datalake, oee_from_datalake
 from .shift import ShiftError, ShiftSchedule, day_window_ms, shift_window_ms
+from hydra_umc_production_reports.finite import is_finite
 
 # How many reports may be built at the same time. Each one can bring up to
 # two queries of 200,000 points into memory, so an unbounded number of
@@ -102,7 +103,7 @@ def _number(params: dict[str, str], name: str, *, minimum: float | None = None, 
         value = float(raw)
     except ValueError:
         raise ParamError(f"{name} must be a number, got {raw!r}") from None
-    if not math.isfinite(value):
+    if not is_finite(value):
         raise ParamError(f"{name} must be a finite number, got {raw!r}")
     if positive and value <= 0:
         raise ParamError(f"{name} must be greater than 0")
