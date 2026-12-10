@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import http.client
 import io
-import urllib.request
 
 import pytest
 
+from hydra_umc_production_reports import cells
 from hydra_umc_production_reports.cells import CellMapError, dispatcher_jobs, robot_cells
 
 
@@ -32,6 +32,6 @@ class CutAnswer(io.BytesIO):
 
 @pytest.mark.parametrize("read", [robot_cells, dispatcher_jobs])
 def test_a_cut_answer_is_a_message(monkeypatch, read):
-    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: CutAnswer())
+    monkeypatch.setattr(cells, "_open_url", lambda *a, **k: CutAnswer())
     with pytest.raises(CellMapError, match="could not be read"):
         read("http://127.0.0.1:1")

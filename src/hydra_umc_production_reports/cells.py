@@ -30,6 +30,17 @@ from typing import Any
 
 from .reports import FleetOEEReport, ReportError, combine_oee, find_bottleneck
 
+
+class _NoRedirects(urllib.request.HTTPRedirectHandler):
+    """A 3xx answer is an error, never a new request: urllib would copy the credential to whatever address the answer names."""
+
+    def redirect_request(self, *args: object, **kwargs: object) -> None:
+        return None
+
+
+_open_url = urllib.request.build_opener(_NoRedirects()).open
+
+
 UNASSIGNED = "unassigned"
 MAX_CELLS = 64
 MAX_ROBOTS_BYTES = 1024 * 1024
@@ -72,7 +83,7 @@ def robot_cells(base_url: str, token: str = "", timeout_s: float = 3.0) -> dict[
     if token:
         request.add_header("Authorization", f"Bearer {token}")
     try:
-        with urllib.request.urlopen(request, timeout=timeout_s) as response:  # noqa: S310 - the URL is the operator's own setting
+        with _open_url(request, timeout=timeout_s) as response:  # noqa: S310 - the URL is the operator's own setting
             raw = response.read(MAX_ROBOTS_BYTES + 1)
     except (urllib.error.URLError, OSError, TimeoutError, http.client.HTTPException) as exc:
         raise CellMapError(f"the robot registry of the job dispatcher could not be read: {exc}") from exc
@@ -130,7 +141,7 @@ def dispatcher_jobs(base_url: str, token: str = "", timeout_s: float = 5.0) -> l
     if token:
         request.add_header("Authorization", f"Bearer {token}")
     try:
-        with urllib.request.urlopen(request, timeout=timeout_s) as response:  # noqa: S310 - the URL is the operator's own setting
+        with _open_url(request, timeout=timeout_s) as response:  # noqa: S310 - the URL is the operator's own setting
             raw = response.read(MAX_JOBS_BYTES + 1)
     except (urllib.error.URLError, OSError, TimeoutError, http.client.HTTPException) as exc:
         raise CellMapError(f"the jobs of the job dispatcher could not be read: {exc}") from exc

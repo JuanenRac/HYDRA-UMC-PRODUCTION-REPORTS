@@ -28,6 +28,16 @@ from dataclasses import dataclass
 from typing import Callable
 
 
+class _NoRedirects(urllib.request.HTTPRedirectHandler):
+    """A 3xx answer is an error, never a new request: urllib would copy the credential to whatever address the answer names."""
+
+    def redirect_request(self, *args: object, **kwargs: object) -> None:
+        return None
+
+
+_open_url = urllib.request.build_opener(_NoRedirects()).open
+
+
 CACHE_TTL_VARIABLE = "HYDRA_UMC_PRODUCTION_REPORTS_CACHE_TTL_SECONDS"
 DEFAULT_CACHE_TTL_SECONDS = 30.0
 MAX_CACHE_ENTRIES = 256
@@ -155,7 +165,7 @@ class DatalakeClient:
         for attempt in range(1, self.max_attempts + 1):
             try:
                 request = urllib.request.Request(url, headers={"Authorization": f"Bearer {self._token}"} if self._token else {})
-                with urllib.request.urlopen(request, timeout=self.timeout_s) as resp:
+                with _open_url(request, timeout=self.timeout_s) as resp:
                     raw = resp.read()
             except urllib.error.HTTPError as e:
                 body = e.read().decode("utf-8", errors="replace")
