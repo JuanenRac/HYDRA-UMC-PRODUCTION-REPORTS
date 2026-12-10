@@ -36,6 +36,7 @@ from .cells import CellMapError, dispatcher_jobs, group_by_cell, parse_cell_map,
 from .reports import DEFAULT_STATE_LOOKBACK_MS, ReportError, availability_from_datalake, availability_from_states_datalake, fleet_oee_from_datalake, oee_from_datalake
 from .shift import ShiftError, ShiftSchedule, day_window_ms, shift_window_ms
 from hydra_umc_production_reports.finite import is_finite
+from hydra_umc_production_reports.host_guard import HostGuardMixin
 
 # How many reports may be built at the same time. Each one can bring up to
 # two queries of 200,000 points into memory, so an unbounded number of
@@ -165,7 +166,7 @@ def _window(params: dict[str, str]) -> tuple[int, int, float | None]:
     return start_ms, end_ms, None
 
 
-class Handler(HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
+class Handler(HostGuardMixin, HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
     server: "ReportsServer"
     _oee_inputs: tuple[float, float]  # the planned time and the ideal cycle time of the report just built
     metrics_service = "hydra-umc-production-reports"
