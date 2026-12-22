@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- More tests of the scheduled reports and of the report builders, with no network: every refusal of the configuration, the folder check against its manifest, the command line, and the windows that the data lake sums itself.
+
 ### Changed
 
 - The name and e-mail of the author are now in the file headers.
