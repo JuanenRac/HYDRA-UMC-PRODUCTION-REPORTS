@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- READMEs: the safety note says which real machines motion commands have moved (a 3D printer and a pick and place machine, not a CNC or a laser).
+
 ### Added
 
 - Screenshots in the README, in the eight languages, of the HTML export of the OEE and availability reports, and `tools/capture_screenshots.py`, which takes them from made-up data.
