@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Screenshots in the README, in the eight languages, of the HTML export of the OEE and availability reports, and `tools/capture_screenshots.py`, which takes them from made-up data.
 - More tests of the scheduled reports and of the report builders, with no network: every refusal of the configuration, the folder check against its manifest, the command line, and the windows that the data lake sums itself.
 
 ### Changed

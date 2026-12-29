@@ -29,7 +29,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **安全性とセキュリティの現状:** このエコシステムは認証された安全システムではありません。ハードウェアの E-STOP 経路、ファームウェアが強制する制限やインターロック、検証済みの動作コマンドはまだありません。ファームウェアイメージは CRC-32 と Ed25519 署名で検査し、リリースビルドは公開済みの開発用鍵を拒否します(リレーの先の URTC のブートローダーは共有鍵を使わなくなりました。メイン基板が公開鍵の表に対して Ed25519 のレコードを検証し、拡張ボードはメイン基板がそのイメージ自体を確認した場合にだけイメージをインストールします)。TLS と相互 TLS は任意で、既定では無効です。独自基板はまだ実装も試験もされていません。ここに書かれた内容を人の安全のために頼る前に、[セキュリティベースライン](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md)と[脅威モデル](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md)をお読みください。
+> **安全性とセキュリティの現状:** このエコシステムは認証された安全システムではありません。ハードウェアの E-STOP 経路、ファームウェアが強制する制限やインターロックはまだありません。動作コマンドで実機が動いたのは 3D プリンターとピックアンドプレース機だけで(CNC やレーザーは未実施)、ここでの停止はいずれも安全機能ではありません。ファームウェアイメージは CRC-32 と Ed25519 署名で検査し、リリースビルドは公開済みの開発用鍵を拒否します(リレーの先の URTC のブートローダーは共有鍵を使わなくなりました。メイン基板が公開鍵の表に対して Ed25519 のレコードを検証し、拡張ボードはメイン基板がそのイメージ自体を確認した場合にだけイメージをインストールします)。TLS と相互 TLS は任意で、既定では無効です。独自基板はまだ実装も試験もされていません。ここに書かれた内容を人の安全のために頼る前に、[セキュリティベースライン](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md)と[脅威モデル](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md)をお読みください。
 
 ---
 
@@ -133,6 +133,22 @@ flowchart LR
 
 **1 回のクエリには大きすぎる期間。** レポートはまず、期間に含まれる点の数をデータレイクに尋ねます（`GET /aggregate`）。20 万点の上限を超える期間も拒否されなくなりました。OEE はデータレイク自身が合計した値（`method` は `aggregate`）から、可用性は点を含む区間から 1 区間の精度で作られます。`/aggregate` の応答は、ソース・種類・フィールド・集計方法・区間・期間・系列のフィンガープリントをキーにメモリへ保持され、`--cache-ttl-seconds`（既定 30、または `HYDRA_UMC_PRODUCTION_REPORTS_CACHE_TTL_SECONDS`）の間は再利用され、その後は系列が変化した場合にのみ更新されます。`--no-cache` は何も保持しません。
 
+## 🖼️ スクリーンショット
+
+テストベンチで架空のサンプルデータを使って撮影したもので、実際の設備は接続されていません。
+
+<p align="center">
+  <img src="images/screenshots/oee.png" alt="OEE レポート" width="100%">
+</p>
+
+<p align="center"><em>OEE レポートの HTML 出力。稼働率・性能・品質・OEE とその元になる数値。</em></p>
+
+<p align="center">
+  <img src="images/screenshots/availability.png" alt="稼働率レポート" width="100%">
+</p>
+
+<p align="center"><em>稼働率レポートの HTML 出力。停止を含むシフトのタイムライン。</em></p>
+
 ## ⚙️ 設定
 
 | 変数 | 既定値 | 設定する内容 |
@@ -224,7 +240,7 @@ HYDRA-UMC-PRODUCTION-REPORTS/
 │   └── provenance.py                   レポートの数値の出どころ: ソース、系列、時間窓、サンプル数、プログラムのバージョン
 ├── tests/                              実際のテスト：OEE/可用性/シフト/エクスポートの計算、偽の DATALAKE に対する往復テスト
 ├── docs/                               プロジェクトの文書
-├── images/                             メディアと図版
+├── images/                             README のバナーとスクリーンショット
 ├── systemd/                            サービスユニット
 ├── tools/                              プロジェクトのツールと CI の検査
 ├── .github/                            CI ワークフローと Issue テンプレート

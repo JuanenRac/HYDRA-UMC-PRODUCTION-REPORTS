@@ -1,0 +1,50 @@
+{
+  "screens": [
+    {
+      "file": "oee.png",
+      "alt": {
+        "en": "OEE report",
+        "es": "Informe OEE",
+        "fr": "Rapport OEE",
+        "it": "Report OEE",
+        "de": "OEE-Bericht",
+        "zh": "OEE 报告",
+        "ja": "OEE レポート",
+        "pt": "Relatório OEE"
+      },
+      "caption": {
+        "en": "The HTML export of an OEE report: availability, performance, quality and OEE with every figure behind them.",
+        "es": "La exportación HTML de un informe OEE: disponibilidad, rendimiento, calidad y OEE con todas sus cifras.",
+        "fr": "L'export HTML d'un rapport OEE : disponibilité, performance, qualité et OEE avec tous les chiffres.",
+        "it": "L'esportazione HTML di un report OEE: disponibilità, prestazioni, qualità e OEE con tutti i dati.",
+        "de": "Der HTML-Export eines OEE-Berichts: Verfügbarkeit, Leistung, Qualität und OEE mit allen Zahlen dahinter.",
+        "zh": "OEE 报告的 HTML 导出：可用率、性能、质量和 OEE 及其全部数据。",
+        "ja": "OEE レポートの HTML 出力。稼働率・性能・品質・OEE とその元になる数値。",
+        "pt": "A exportação HTML de um relatório OEE: disponibilidade, desempenho, qualidade e OEE com todos os valores."
+      }
+    },
+    {
+      "file": "availability.png",
+      "alt": {
+        "en": "Availability report",
+        "es": "Informe de disponibilidad",
+        "fr": "Rapport de disponibilité",
+        "it": "Report di disponibilità",
+        "de": "Verfügbarkeitsbericht",
+        "zh": "可用率报告",
+        "ja": "稼働率レポート",
+        "pt": "Relatório de disponibilidade"
+      },
+      "caption": {
+        "en": "The HTML export of an availability report: the timeline of the shift with its stops.",
+        "es": "La exportación HTML de un informe de disponibilidad: la línea de tiempo del turno con sus paradas.",
+        "fr": "L'export HTML d'un rapport de disponibilité : la chronologie du poste avec ses arrêts.",
+        "it": "L'esportazione HTML di un report di disponibilità: la linea temporale del turno con le fermate.",
+        "de": "Der HTML-Export eines Verfügbarkeitsberichts: die Zeitleiste der Schicht mit ihren Stillständen.",
+        "zh": "可用率报告的 HTML 导出：带停机时段的班次时间线。",
+        "ja": "稼働率レポートの HTML 出力。停止を含むシフトのタイムライン。",
+        "pt": "A exportação HTML de um relatório de disponibilidade: a linha temporal do turno com as paragens."
+      }
+    }
+  ]
+}
