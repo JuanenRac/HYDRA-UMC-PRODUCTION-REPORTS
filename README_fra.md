@@ -29,7 +29,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **État de la sûreté et de la cybersécurité :** cet écosystème n'est pas un système de sécurité certifié. Il n'existe pas encore de chaîne d'E-STOP matérielle, ni de limites ou de verrouillages imposés par le firmware, ni de commande de mouvement vérifiée ; les images de firmware sont contrôlées par CRC-32 et une signature Ed25519, et une compilation de version refuse les clés de développement publiées (les chargeurs d'URTC derrière le relais n'utilisent plus de clé partagée : la carte principale vérifie un enregistrement Ed25519 contre une table de clés publiques, et une carte d'extension n'installe une image que si la carte principale lui a confirmé cette image exacte) ; TLS et TLS mutuel sont optionnels et désactivés par défaut ; aucune carte propre n'a encore été assemblée ni testée. Lisez la [base de sécurité](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) et le [modèle de menaces](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) avant de vous fier à une affirmation d'ici pour la sécurité d'une personne.
+> **État de la sûreté et de la cybersécurité :** cet écosystème n'est pas un système de sécurité certifié. Il n'existe pas encore de chaîne d'E-STOP matérielle, ni de limites ou de verrouillages imposés par le firmware; des commandes de mouvement n'ont déplacé de vraies machines que sur une imprimante 3D et une machine de placement (pick and place), pas sur une CNC ni un laser, et aucun arrêt ici n'est une fonction de sécurité ; les images de firmware sont contrôlées par CRC-32 et une signature Ed25519, et une compilation de version refuse les clés de développement publiées (les chargeurs d'URTC derrière le relais n'utilisent plus de clé partagée : la carte principale vérifie un enregistrement Ed25519 contre une table de clés publiques, et une carte d'extension n'installe une image que si la carte principale lui a confirmé cette image exacte) ; TLS et TLS mutuel sont optionnels et désactivés par défaut ; aucune carte propre n'a encore été assemblée ni testée. Lisez la [base de sécurité](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) et le [modèle de menaces](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) avant de vous fier à une affirmation d'ici pour la sécurité d'une personne.
 
 ---
 
@@ -129,6 +129,22 @@ flowchart LR
 
 **Fenêtres trop grandes pour une requête.** Un rapport demande d'abord au data lake combien de points contient la fenêtre (`GET /aggregate`). Une fenêtre au-dessus du plafond de 200 000 points n'est plus refusée : l'OEE est construit à partir des totaux que le data lake additionne lui-même (`method` vaut `aggregate`) et la disponibilité à partir des intervalles qui contiennent des points, à un intervalle près. Les réponses de `/aggregate` sont gardées en mémoire par source, genre, champ, réducteur, intervalle, fenêtre et empreinte de la série ; elles sont réutilisées pendant `--cache-ttl-seconds` (30 par défaut, ou `HYDRA_UMC_PRODUCTION_REPORTS_CACHE_TTL_SECONDS`), puis renouvelées seulement si la série a changé. `--no-cache` ne garde rien.
 
+## 🖼️ Captures d'écran
+
+Capturées sur un banc d'essai avec des données d'exemple fictives et sans installation réelle derrière.
+
+<p align="center">
+  <img src="images/screenshots/oee.png" alt="Rapport OEE" width="100%">
+</p>
+
+<p align="center"><em>L'export HTML d'un rapport OEE : disponibilité, performance, qualité et OEE avec tous les chiffres.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/availability.png" alt="Rapport de disponibilité" width="100%">
+</p>
+
+<p align="center"><em>L'export HTML d'un rapport de disponibilité : la chronologie du poste avec ses arrêts.</em></p>
+
 ## ⚙️ Configuration
 
 | Variable | Par défaut | Ce qu'elle définit |
@@ -215,7 +231,7 @@ HYDRA-UMC-PRODUCTION-REPORTS/
 │   └── provenance.py                   D'où viennent les chiffres d'un rapport : source, série, fenêtre de temps, échantillons et version du programme
 ├── tests/                              Vrais tests : calculs OEE/disponibilité/équipe/export, allers-retours contre un faux DATALAKE
 ├── docs/                               documents du projet
-├── images/                             Médias et diagrammes
+├── images/                             Bannière et captures du README
 ├── systemd/                            unité de service
 ├── tools/                              outils du projet et vérifications de la CI
 ├── .github/                            workflow de CI et modèles de tickets

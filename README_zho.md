@@ -29,7 +29,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **安全与安防现状:**本生态系统不是经认证的安全系统。目前尚无硬件 E-STOP 通路,没有由固件强制执行的限位或联锁,也没有经过验证的运动指令;固件映像使用 CRC-32 和 Ed25519 签名校验,发布构建会拒绝已公开的开发密钥(中继之后的 URTC 引导程序不再使用共享密钥:主板用公钥表校验 Ed25519 记录,扩展板只有在主板确认了该确切映像之后才会安装它);TLS 与双向 TLS 均为可选项,默认关闭;自制电路板尚未组装或测试。在依赖此处任何说法来保障人身安全之前,请先阅读[安全基线](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md)和[威胁模型](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md)。
+> **安全与安防现状:**本生态系统不是经认证的安全系统。目前尚无硬件 E-STOP 通路,没有由固件强制执行的限位或联锁;运动指令仅在一台 3D 打印机和一台贴片机上驱动过真实机器(未在 CNC 或激光机上),这里的任何停止都不是安全功能;固件映像使用 CRC-32 和 Ed25519 签名校验,发布构建会拒绝已公开的开发密钥(中继之后的 URTC 引导程序不再使用共享密钥:主板用公钥表校验 Ed25519 记录,扩展板只有在主板确认了该确切映像之后才会安装它);TLS 与双向 TLS 均为可选项,默认关闭;自制电路板尚未组装或测试。在依赖此处任何说法来保障人身安全之前,请先阅读[安全基线](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md)和[威胁模型](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md)。
 
 ---
 
@@ -131,6 +131,22 @@ flowchart LR
 
 **对单次查询来说过大的时间窗口。** 报告先向数据湖询问窗口内有多少个点（`GET /aggregate`）。超过 20 万个点上限的窗口不再被拒绝：OEE 由数据湖自己累加的总数构成（`method` 为 `aggregate`），可用性由含有数据点的区间构成，精确到一个区间。`/aggregate` 的答复按来源、类型、字段、归约方式、区间、窗口和序列指纹缓存在内存中；在 `--cache-ttl-seconds`（默认 30，或 `HYDRA_UMC_PRODUCTION_REPORTS_CACHE_TTL_SECONDS`）内直接复用，之后仅当序列发生变化时才更新。`--no-cache` 不保存任何内容。
 
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/oee.png" alt="OEE 报告" width="100%">
+</p>
+
+<p align="center"><em>OEE 报告的 HTML 导出：可用率、性能、质量和 OEE 及其全部数据。</em></p>
+
+<p align="center">
+  <img src="images/screenshots/availability.png" alt="可用率报告" width="100%">
+</p>
+
+<p align="center"><em>可用率报告的 HTML 导出：带停机时段的班次时间线。</em></p>
+
 ## ⚙️ 配置
 
 | 变量 | 默认值 | 设置内容 |
@@ -220,7 +236,7 @@ HYDRA-UMC-PRODUCTION-REPORTS/
 │   └── provenance.py                   报告数字的来源: 数据源、序列、时间窗口、样本数和程序版本
 ├── tests/                              真实测试：OEE/可用性/班次/导出的计算逻辑，针对伪造 DATALAKE 的往返测试
 ├── docs/                               项目文档
-├── images/                             媒体与图示
+├── images/                             README 横幅和截图
 ├── systemd/                            服务单元
 ├── tools/                              项目工具和 CI 检查
 ├── .github/                            CI 工作流和 Issue 模板

@@ -29,7 +29,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **Estado de seguridad física y de ciberseguridad:** este ecosistema no es un sistema de seguridad certificado. Todavía no existe una ruta de E-STOP por hardware, ni límites ni enclavamientos aplicados por el firmware, ni un comando de movimiento verificado; las imágenes de firmware se comprueban con CRC-32 y una firma Ed25519, y una compilación de versión rechaza las claves de desarrollo publicadas (los cargadores de URTC detrás del relé ya no usan una clave compartida: la placa principal verifica un registro Ed25519 contra una tabla de claves públicas, y una placa de expansión instala una imagen solo cuando la placa principal le ha confirmado esa imagen exacta); TLS y TLS mutuo son opcionales y están desactivados por defecto; aún no se ha poblado ni probado ninguna placa propia. Lee la [línea base de seguridad](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) y el [modelo de amenazas](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de fiarte de cualquier afirmación de aquí para la seguridad de una persona.
+> **Estado de seguridad física y de ciberseguridad:** este ecosistema no es un sistema de seguridad certificado. Todavía no existe una ruta de E-STOP por hardware, ni límites ni enclavamientos aplicados por el firmware; los comandos de movimiento solo han movido máquinas reales en una impresora 3D y en una máquina de pick and place (no en una CNC ni en un láser), y ninguna parada de aquí es una función de seguridad; las imágenes de firmware se comprueban con CRC-32 y una firma Ed25519, y una compilación de versión rechaza las claves de desarrollo publicadas (los cargadores de URTC detrás del relé ya no usan una clave compartida: la placa principal verifica un registro Ed25519 contra una tabla de claves públicas, y una placa de expansión instala una imagen solo cuando la placa principal le ha confirmado esa imagen exacta); TLS y TLS mutuo son opcionales y están desactivados por defecto; aún no se ha poblado ni probado ninguna placa propia. Lee la [línea base de seguridad](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) y el [modelo de amenazas](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de fiarte de cualquier afirmación de aquí para la seguridad de una persona.
 
 ---
 
@@ -129,6 +129,22 @@ flowchart LR
 
 **Ventanas demasiado grandes para una consulta.** Un informe pregunta primero al data lake cuántos puntos tiene la ventana (`GET /aggregate`). Una ventana por encima del tope de 200 000 puntos ya no se rechaza: el OEE se construye con los totales que suma el propio data lake (`method` es `aggregate`) y la disponibilidad con los intervalos que contienen puntos, con exactitud de un intervalo. Las respuestas de `/aggregate` se guardan en memoria por fuente, tipo, campo, reductor, intervalo, ventana y la huella de la serie; se reutilizan durante `--cache-ttl-seconds` (30 por defecto, o `HYDRA_UMC_PRODUCTION_REPORTS_CACHE_TTL_SECONDS`) y después solo se renuevan si la serie cambió. `--no-cache` no guarda nada.
 
+## 🖼️ Capturas de pantalla
+
+Capturadas en un banco de pruebas con datos de ejemplo inventados y sin ninguna instalación real detrás.
+
+<p align="center">
+  <img src="images/screenshots/oee.png" alt="Informe OEE" width="100%">
+</p>
+
+<p align="center"><em>La exportación HTML de un informe OEE: disponibilidad, rendimiento, calidad y OEE con todas sus cifras.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/availability.png" alt="Informe de disponibilidad" width="100%">
+</p>
+
+<p align="center"><em>La exportación HTML de un informe de disponibilidad: la línea de tiempo del turno con sus paradas.</em></p>
+
 ## ⚙️ Configuración
 
 | Variable | Por defecto | Qué fija |
@@ -215,7 +231,7 @@ HYDRA-UMC-PRODUCTION-REPORTS/
 │   └── provenance.py                   De dónde salen las cifras de un informe: fuente, serie, ventana de tiempo, muestras y versión del programa
 ├── tests/                              Tests reales: matemática de OEE/disponibilidad/turno/exportación, round-trips contra un DATALAKE falso
 ├── docs/                               documentos del proyecto
-├── images/                             Medios y diagramas
+├── images/                             Banner y capturas del README
 ├── systemd/                            unidad de servicio
 ├── tools/                              herramientas del proyecto y comprobaciones del CI
 ├── .github/                            flujo de CI y plantillas de incidencias

@@ -29,7 +29,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **Stato di sicurezza (safety e security):** questo ecosistema non è un sistema di sicurezza certificato. Non esiste ancora un percorso E-STOP hardware, né limiti o interblocchi imposti dal firmware, né un comando di movimento verificato; le immagini firmware sono controllate con CRC-32 e una firma Ed25519, e una compilazione di rilascio rifiuta le chiavi di sviluppo pubblicate (i bootloader di URTC dietro il relè non usano più una chiave condivisa: la scheda principale verifica un record Ed25519 rispetto a una tabella di chiavi pubbliche, e una scheda di espansione installa un'immagine solo se la scheda principale le ha confermato proprio quell'immagine); TLS e TLS reciproco sono opzionali e disattivati per impostazione predefinita; nessuna scheda propria è stata ancora assemblata o provata. Leggi la [base di sicurezza](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e il [modello delle minacce](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) prima di fidarti di qualsiasi affermazione qui per la sicurezza di una persona.
+> **Stato di sicurezza (safety e security):** questo ecosistema non è un sistema di sicurezza certificato. Non esiste ancora un percorso E-STOP hardware, né limiti o interblocchi imposti dal firmware; i comandi di movimento hanno mosso macchine reali solo su una stampante 3D e una macchina pick and place (non su una CNC né su un laser), e nessun arresto qui è una funzione di sicurezza; le immagini firmware sono controllate con CRC-32 e una firma Ed25519, e una compilazione di rilascio rifiuta le chiavi di sviluppo pubblicate (i bootloader di URTC dietro il relè non usano più una chiave condivisa: la scheda principale verifica un record Ed25519 rispetto a una tabella di chiavi pubbliche, e una scheda di espansione installa un'immagine solo se la scheda principale le ha confermato proprio quell'immagine); TLS e TLS reciproco sono opzionali e disattivati per impostazione predefinita; nessuna scheda propria è stata ancora assemblata o provata. Leggi la [base di sicurezza](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e il [modello delle minacce](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) prima di fidarti di qualsiasi affermazione qui per la sicurezza di una persona.
 
 ---
 
@@ -129,6 +129,22 @@ flowchart LR
 
 **Finestre troppo grandi per una query.** Un report chiede prima al data lake quanti punti contiene la finestra (`GET /aggregate`). Una finestra oltre il limite di 200.000 punti non viene più rifiutata: l'OEE è costruito dai totali che il data lake somma da sé (`method` è `aggregate`) e la disponibilità dagli intervalli che contengono punti, con l'esattezza di un intervallo. Le risposte di `/aggregate` sono conservate in memoria per sorgente, tipo, campo, riduttore, intervallo, finestra e impronta della serie; vengono riusate per `--cache-ttl-seconds` (30 per impostazione predefinita, o `HYDRA_UMC_PRODUCTION_REPORTS_CACHE_TTL_SECONDS`) e poi rinnovate solo se la serie è cambiata. `--no-cache` non conserva nulla.
 
+## 🖼️ Schermate
+
+Catturate su un banco di prova con dati di esempio inventati e senza alcuna installazione reale dietro.
+
+<p align="center">
+  <img src="images/screenshots/oee.png" alt="Report OEE" width="100%">
+</p>
+
+<p align="center"><em>L'esportazione HTML di un report OEE: disponibilità, prestazioni, qualità e OEE con tutti i dati.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/availability.png" alt="Report di disponibilità" width="100%">
+</p>
+
+<p align="center"><em>L'esportazione HTML di un report di disponibilità: la linea temporale del turno con le fermate.</em></p>
+
 ## ⚙️ Configurazione
 
 | Variabile | Predefinito | Cosa imposta |
@@ -215,7 +231,7 @@ HYDRA-UMC-PRODUCTION-REPORTS/
 │   └── provenance.py                   Da dove vengono i numeri di un rapporto: fonte, serie, finestra temporale, campioni e versione del programma
 ├── tests/                              Test reali: matematica di OEE/disponibilità/turno/esportazione, round-trip contro un DATALAKE fittizio
 ├── docs/                               documenti del progetto
-├── images/                             Media e diagrammi
+├── images/                             Banner e schermate del README
 ├── systemd/                            unità di servizio
 ├── tools/                              strumenti del progetto e controlli della CI
 ├── .github/                            workflow di CI e modelli di segnalazione

@@ -29,7 +29,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **Safety and security status:** this ecosystem is not a certified safety system. There is no hardware E-STOP path, no firmware-enforced limits or interlocks and no verified motion command yet; firmware images are checked with CRC-32 and an Ed25519 signature, and a release build refuses the published development keys (the URTC bootloaders behind the relay no longer take a shared key: the main board verifies an Ed25519 record against a table of public keys, and an expansion board installs an image only when the main board has confirmed that exact image to it); TLS and mutual TLS are optional and off by default; no custom board has been populated or tested yet. Read the [security baseline](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) and the [threat model](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) before relying on any statement here for the safety of a person.
+> **Safety and security status:** this ecosystem is not a certified safety system. There is no hardware E-STOP path, no firmware-enforced limits or interlocks; motion commands have moved real machines only on a 3D printer and a pick and place machine (not on a CNC or a laser), and no stop here is a safety function; firmware images are checked with CRC-32 and an Ed25519 signature, and a release build refuses the published development keys (the URTC bootloaders behind the relay no longer take a shared key: the main board verifies an Ed25519 record against a table of public keys, and an expansion board installs an image only when the main board has confirmed that exact image to it); TLS and mutual TLS are optional and off by default; no custom board has been populated or tested yet. Read the [security baseline](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) and the [threat model](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) before relying on any statement here for the safety of a person.
 
 ---
 
@@ -129,6 +129,22 @@ flowchart LR
 
 **Windows too big for one query.** A report first asks the data lake how many points the window holds (`GET /aggregate`). A window above the cap of 200,000 points is no longer refused: the OEE is built from the totals the data lake adds up (`method` is `aggregate`) and the availability from the buckets that hold points, exact to one bucket. The answers of `/aggregate` are cached in memory by source, kind, field, reducer, bucket, window and the fingerprint of the series; they are reused for `--cache-ttl-seconds` (default 30, or `HYDRA_UMC_PRODUCTION_REPORTS_CACHE_TTL_SECONDS`), then renewed only if the series changed. `--no-cache` keeps nothing.
 
+## 🖼️ Screenshots
+
+Captured on a test bench with made-up sample data and no real installation behind them.
+
+<p align="center">
+  <img src="images/screenshots/oee.png" alt="OEE report" width="100%">
+</p>
+
+<p align="center"><em>The HTML export of an OEE report: availability, performance, quality and OEE with every figure behind them.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/availability.png" alt="Availability report" width="100%">
+</p>
+
+<p align="center"><em>The HTML export of an availability report: the timeline of the shift with its stops.</em></p>
+
 ## ⚙️ Configuration
 
 | Variable | Default | What it sets |
@@ -215,7 +231,7 @@ HYDRA-UMC-PRODUCTION-REPORTS/
 │   └── provenance.py                   Where a report's numbers came from: source, series, time window, samples and program version
 ├── tests/                              Real tests: OEE/availability/shift/export math, fake-DATALAKE round-trips
 ├── docs/                               documents of the project
-├── images/                             Media and diagrams
+├── images/                             README banner and screenshots
 ├── systemd/                            service unit
 ├── tools/                              project tools and CI checks
 ├── .github/                            CI workflow and issue templates

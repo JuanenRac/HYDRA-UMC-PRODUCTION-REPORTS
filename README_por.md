@@ -29,7 +29,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-> **Estado de segurança (safety e security):** este ecossistema não é um sistema de segurança certificado. Ainda não existe um caminho de E-STOP por hardware, nem limites ou interlocks impostos pelo firmware, nem um comando de movimento verificado; as imagens de firmware são verificadas com CRC-32 e uma assinatura Ed25519, e uma compilação de versão recusa as chaves de desenvolvimento publicadas (os bootloaders do URTC atrás do relé já não usam uma chave partilhada: a placa principal verifica um registo Ed25519 contra uma tabela de chaves públicas, e uma placa de expansão só instala uma imagem quando a placa principal lhe confirmou essa imagem exata); TLS e TLS mútuo são opcionais e estão desativados por defeito; nenhuma placa própria foi ainda montada ou testada. Leia a [base de segurança](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e o [modelo de ameaças](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de confiar em qualquer afirmação aqui para a segurança de uma pessoa.
+> **Estado de segurança (safety e security):** este ecossistema não é um sistema de segurança certificado. Ainda não existe um caminho de E-STOP por hardware, nem limites ou interlocks impostos pelo firmware; os comandos de movimento só moveram máquinas reais numa impressora 3D e numa máquina pick and place (não numa CNC nem num laser), e nenhuma paragem aqui é uma função de segurança; as imagens de firmware são verificadas com CRC-32 e uma assinatura Ed25519, e uma compilação de versão recusa as chaves de desenvolvimento publicadas (os bootloaders do URTC atrás do relé já não usam uma chave partilhada: a placa principal verifica um registo Ed25519 contra uma tabela de chaves públicas, e uma placa de expansão só instala uma imagem quando a placa principal lhe confirmou essa imagem exata); TLS e TLS mútuo são opcionais e estão desativados por defeito; nenhuma placa própria foi ainda montada ou testada. Leia a [base de segurança](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/SECURITY_BASELINE.md) e o [modelo de ameaças](https://github.com/JuanenRac/HYDRA-UMC-DOCS/blob/main/docs/THREAT_MODEL.md) antes de confiar em qualquer afirmação aqui para a segurança de uma pessoa.
 
 ---
 
@@ -129,6 +129,22 @@ flowchart LR
 
 **Janelas demasiado grandes para uma consulta.** Um relatório pergunta primeiro ao data lake quantos pontos tem a janela (`GET /aggregate`). Uma janela acima do limite de 200 000 pontos já não é recusada: o OEE é construído com os totais que o próprio data lake soma (`method` é `aggregate`) e a disponibilidade com os intervalos que contêm pontos, com a exatidão de um intervalo. As respostas de `/aggregate` ficam em memória por fonte, tipo, campo, redutor, intervalo, janela e impressão digital da série; são reutilizadas durante `--cache-ttl-seconds` (30 por predefinição, ou `HYDRA_UMC_PRODUCTION_REPORTS_CACHE_TTL_SECONDS`) e depois só são renovadas se a série mudou. `--no-cache` não guarda nada.
 
+## 🖼️ Capturas de ecrã
+
+Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer instalação real por trás.
+
+<p align="center">
+  <img src="images/screenshots/oee.png" alt="Relatório OEE" width="100%">
+</p>
+
+<p align="center"><em>A exportação HTML de um relatório OEE: disponibilidade, desempenho, qualidade e OEE com todos os valores.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/availability.png" alt="Relatório de disponibilidade" width="100%">
+</p>
+
+<p align="center"><em>A exportação HTML de um relatório de disponibilidade: a linha temporal do turno com as paragens.</em></p>
+
 ## ⚙️ Configuração
 
 | Variável | Predefinição | O que define |
@@ -215,7 +231,7 @@ HYDRA-UMC-PRODUCTION-REPORTS/
 │   └── provenance.py                   De onde vêm os números de um relatório: fonte, série, janela de tempo, amostras e versão do programa
 ├── tests/                              Testes reais: matemática de OEE/disponibilidade/turno/exportação, idas e voltas com um DATALAKE simulado
 ├── docs/                               documentos do projeto
-├── images/                             Multimédia e diagramas
+├── images/                             Banner e capturas do README
 ├── systemd/                            unidade de serviço
 ├── tools/                              ferramentas do projeto e verificações da CI
 ├── .github/                            fluxo de CI e modelos de problemas
